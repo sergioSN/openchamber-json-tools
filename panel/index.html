@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JSON Tools</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div id="tabs"></div>
+      <button id="add" data-icon="plus" data-tip="add"></button>
+      <span class="space"></span>
+      <span id="privacy" data-icon="lock" data-tip="private"><span data-label="local"></span></span>
+    </header>
+    <main>
+      <section class="pane" id="input">
+        <div class="bar">
+          <h1 data-label="input"></h1>
+          <span id="bytes"></span>
+          <span class="space"></span>
+          <button id="example" data-icon="example"><span data-label="example"></span></button>
+          <button id="clear" data-icon="trash" data-tip="clear"></button>
+        </div>
+        <div id="source" class="editor"></div>
+        <div id="actions">
+          <button id="status" aria-live="polite"></button>
+          <span class="space"></span>
+          <button id="extract" data-icon="plus" hidden><span data-label="extract"></span></button>
+          <button id="parse" data-icon="run" data-tip="run"><span data-label="parse"></span></button>
+        </div>
+      </section>
+      <section class="pane" id="output">
+        <div class="bar">
+          <nav id="modes">
+            <button data-mode="pretty" aria-pressed="true" data-label="pretty"></button>
+            <button data-mode="compact" aria-pressed="false" data-label="compact"></button>
+            <button data-mode="tree" aria-pressed="false" data-label="tree"></button>
+          </nav>
+          <span class="space"></span>
+          <select id="indent" data-tip="indent">
+            <option value="2">2</option>
+            <option value="4">4</option>
+          </select>
+          <button id="wrap" aria-pressed="true" data-icon="wrap" data-tip="wrap"></button>
+          <button id="find" data-icon="search" data-tip="find"></button>
+          <button id="copy" data-icon="copy" data-tip="copy"><span data-label="copy"></span></button>
+        </div>
+        <div id="preview">
+          <div id="result" class="editor"></div>
+          <div id="tree" hidden></div>
+          <div id="empty">
+            <div class="braces" aria-hidden="true">{<b>···</b>}</div>
+            <strong id="empty-title"></strong>
+            <span id="empty-help"></span>
+          </div>
+        </div>
+        <footer id="stats"></footer>
+      </section>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="manual">
+      <strong data-label="manual"></strong>
+      <textarea readonly></textarea>
+      <button data-label="close"></button>
+    </dialog>
+    <dialog id="confirm">
+      <p data-label="confirmClose"></p>
+      <div>
+        <button id="cancel" data-label="cancel"></button><button id="discard" data-label="close"></button>
+      </div>
+    </dialog>
+    <script src="main.js"></script>
+  </body>
+</html>

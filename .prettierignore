@@ -1,0 +1,5 @@
+dist/
+node_modules/
+panel/main.js
+package-lock.json
+NOTICE
