@@ -1,0 +1,12 @@
+# JSON Tools for OpenChamber
+
+Use [ai-de-harness](.harness-lock.json) at the pinned revision. Follow the
+[Codex Cloud startup guide](https://github.com/sergioSN/opencode-harness/blob/34d6fb3af56e55aa3a6a0b631df80a534f4b0ad6/docs/codex.md#start-each-codex-cloud-task)
+and read the shared rules before editing. For substantial changes, use
+`ship-change` and its references.
+
+- Keep pasted logs in memory. Do not send them to a service, AI model or storage. Use fictional examples in all tests and screenshots.
+- Keep the panel independent of file editors and projects. It needs no host permissions.
+- Preserve number tokens, duplicate keys and the original input. Use text nodes for untrusted strings.
+- With Node.js 24.14 or later, run `npm ci`, `npm run lint` and `npm run bundle`. For UI changes run `npm run test:web` as described in [the README](README.md).
+- Edit source in `src/` and static files in `panel/`. Commit regenerated `panel/main.js` and `NOTICE` so Git installation works. Publish only with authorization.
