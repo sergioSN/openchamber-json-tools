@@ -92,7 +92,20 @@ try {
   await enabled.waitFor({ timeout: 60000 })
   await button(es ? 'Cerrar configuración' : 'Close settings').click()
   console.log('Installed JSON Tools')
-  await button(/JSON Tools/).click()
+  const sidebar = button(/JSON Tools/)
+  // OpenChamber renders package SVGs as masks. A missing icon silently falls
+  // back to the generic apps glyph even when the extension opens successfully.
+  await ready(
+    () =>
+      sidebar.evaluate((el) =>
+        Array.from(el.querySelectorAll('[aria-hidden="true"]')).some((icon) =>
+          getComputedStyle(icon).maskImage.startsWith('url('),
+        ),
+      ),
+    'the JSON icon in the sidebar',
+  )
+  console.log('Verified the custom JSON sidebar icon')
+  await sidebar.click()
   const frame = await ready(
     () => page.frames().find((f) => f.url().includes('/panel/index.html')),
     'JSON Tools',
