@@ -88,7 +88,9 @@ export function tree(container, report, t, copy, open) {
     const matches = []
     function walk(node, key, path) {
       const field = String(key).toLowerCase()
-      const value = node.children ? '' : String(node.value).toLowerCase()
+      const value = node.children
+        ? ''
+        : (node.type === 'string' ? node.value : raw(report.text, node)).toLowerCase()
       if (field.includes(term) || value.includes(term)) matches.push({ key, node, path })
       for (const entry of children(node)) walk(entry.node, entry.key, pointer(path, entry.key))
     }

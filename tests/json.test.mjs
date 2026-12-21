@@ -27,6 +27,12 @@ test('reports the exact location of a missing value', () => {
   const { error } = inspect('{\n  "value": }\n')
   assert.deepEqual([error.line, error.column, error.offset], [2, 12, 13])
 })
+test('rejects mismatched brackets before a recursive parser can overflow', () => {
+  for (const bad of ['[},', '{],']) {
+    const { error } = inspect(bad.repeat(12000))
+    assert.equal(error.offset, 1)
+  }
+})
 for (const bad of [
   '//abcd\n{}',
   '{a:1}',
@@ -55,12 +61,18 @@ test('handles depth, input size and token limits without exhausting the stack', 
   assert.equal(inspect('[' + '0,'.repeat(60000) + '0]').error.code, 'tokens')
 })
 test('extracts one complete event or a series of JSON lines without combining broken JSON', () => {
-  assert.equal(extract('12:00 [INFO] {"ok":true,"text":"}"} done'), '{"ok":true,"text":"}"}')
-  assert.equal(extract('{"a":1}\n{"a":2}'), '[{"a":1},{"a":2}]')
+  assert.deepEqual(extract('12:00 [INFO] {"ok":true,"text":"}"} done'), {
+    action: 'extract',
+    text: '{"ok":true,"text":"}"}',
+  })
+  assert.deepEqual(extract('{"a":1}\n{"a":2}'), { action: 'lines', text: '[{"a":1},{"a":2}]' })
+  assert.deepEqual(extract('INFO\n[1]'), { action: 'extract', text: '[1]' })
+  assert.equal(extract('[1]\n[2,]'), null)
+  assert.equal(extract('"string [1] tail"'), null)
   assert.equal(extract('{"x":{"a":1}'), null)
   assert.equal(extract('not JSON'), null)
   assert.equal(extract('{"a":1} {"b":2}'), null)
-  assert.equal(extract(JSON.stringify('{"a":1}')), '{"a":1}')
+  assert.deepEqual(extract(JSON.stringify('{"a":1}')), { action: 'unescape', text: '{"a":1}' })
 })
 test('uses RFC 6901 escaping for object and array paths', () => {
   assert.equal(pointer(pointer('', 'a/b~c'), 0), '/a~1b~0c/0')

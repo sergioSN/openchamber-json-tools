@@ -14,16 +14,19 @@ export function inspect(text) {
   if (/^[ \t\r\n]*$/.test(text)) return { empty: true }
   const scan = createScanner(text, true)
   const stats = { keys: 0, depth: 0, objects: 0, arrays: 0, nulls: 0, duplicates: 0 }
-  let depth = 0,
-    tokens = 0
+  const expected = []
+  let tokens = 0
   for (let kind = scan.scan(); kind !== SyntaxKind.EOF; kind = scan.scan()) {
     const at = scan.getTokenOffset()
     if (++tokens > 100_000) return failure(text, at, 'tokens')
     if (kind === SyntaxKind.OpenBraceToken || kind === SyntaxKind.OpenBracketToken) {
-      if (++depth > 128) return failure(text, at, 'depth')
-      stats.depth = Math.max(depth, stats.depth)
+      expected.push(
+        kind === SyntaxKind.OpenBraceToken ? SyntaxKind.CloseBraceToken : SyntaxKind.CloseBracketToken,
+      )
+      if (expected.length > 128) return failure(text, at, 'depth')
+      stats.depth = Math.max(expected.length, stats.depth)
     } else if (kind === SyntaxKind.CloseBraceToken || kind === SyntaxKind.CloseBracketToken) {
-      if (--depth < 0) return failure(text, at, 'InvalidSymbol')
+      if (expected.pop() !== kind) return failure(text, at, 'InvalidSymbol')
     }
   }
   const errors = []
@@ -116,7 +119,7 @@ export function extract(text) {
   if (source.startsWith('"')) {
     try {
       const inner = JSON.parse(source)
-      if (typeof inner === 'string' && valid(inner.trim())) return inner
+      return typeof inner === 'string' && valid(inner.trim()) ? { action: 'unescape', text: inner } : null
     } catch {
       /* A prefixed log can contain quotes. */
     }
@@ -126,9 +129,10 @@ export function extract(text) {
       .split(/\r?\n/)
       .map((s) => s.trim())
       .filter(Boolean)
-    if (lines.length > 1 && lines.length <= 10000 && lines.every(valid)) {
+    if (lines.length > 1 && lines.every((line) => /^[{\[]/.test(line))) {
+      if (lines.length > 10000 || !lines.every(valid)) return null
       const array = '[' + lines.join(',') + ']'
-      return array.length <= maxInput ? array : null
+      return array.length <= maxInput ? { action: 'lines', text: array } : null
     }
   }
   let candidate = null
@@ -155,5 +159,5 @@ export function extract(text) {
       candidate = snippet
     }
   }
-  return candidate !== source ? candidate : null
+  return candidate && candidate !== source ? { action: 'extract', text: candidate } : null
 }

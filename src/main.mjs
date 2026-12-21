@@ -157,13 +157,7 @@ function parse() {
     extracted = extract(active.text)
   }
   $('extract').hidden = !extracted
-  $('extract').querySelector('span').textContent = t(
-    report.root
-      ? 'unescape'
-      : active.text.trim().includes('\n') && extracted?.startsWith('[')
-        ? 'lines'
-        : 'extract',
-  )
+  if (extracted) $('extract').querySelector('span').textContent = t(extracted.action)
   const s = $('status')
   const err = report.error
   const label = err
@@ -237,7 +231,7 @@ $('status').onclick = () => {
 $('example').onclick = () => (active.text ? add(example) : source.replace(example))
 $('clear').onclick = () => source.replace('')
 $('extract').onclick = () => {
-  if (extracted) add(extracted)
+  if (extracted) add(extracted.text)
 }
 $('add').onclick = () => add()
 $('copy').onclick = () => copy(active.output)

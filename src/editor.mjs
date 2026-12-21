@@ -26,6 +26,8 @@ const lang = new Compartment()
 const span = {
   Find: 'Buscar',
   Replace: 'Reemplazar',
+  replace: 'reemplazar',
+  'replace all': 'reemplazar todos',
   next: 'siguiente',
   previous: 'anterior',
   all: 'todos',
