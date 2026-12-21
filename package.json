@@ -1,6 +1,6 @@
 {
   "name": "openchamber-json-tools",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Inspect JSON logs in OpenChamber. Format, validate, search and explore a tree without sending data anywhere.",
   "private": true,
   "license": "MIT",
@@ -20,7 +20,7 @@
     },
     "id": "json-tools",
     "name": "JSON Tools",
-    "icon": "braces-line",
+    "icon": "panel/icon.svg",
     "contributes": {
       "panel": {
         "entry": "panel/index.html",

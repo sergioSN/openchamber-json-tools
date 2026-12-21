@@ -4,7 +4,15 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { zipSync, unzipSync } from 'fflate'
 
-const files = ['package.json', 'LICENSE', 'NOTICE', 'panel/index.html', 'panel/style.css', 'panel/main.js']
+const files = [
+  'package.json',
+  'LICENSE',
+  'NOTICE',
+  'panel/icon.svg',
+  'panel/index.html',
+  'panel/style.css',
+  'panel/main.js',
+]
 const entries = {}
 await mkdir('dist/extension/panel', { recursive: true })
 for (const name of files) {
@@ -12,6 +20,7 @@ for (const name of files) {
   await writeFile('dist/extension/' + name, entries[name])
 }
 const { openchamber } = JSON.parse(entries['package.json'].toString())
+assert.ok(entries[openchamber.icon]?.length, 'The ZIP must include the JSON sidebar icon')
 assert.deepEqual(openchamber.contributes, {
   panel: { entry: 'panel/index.html', mobile: true },
   page: true,

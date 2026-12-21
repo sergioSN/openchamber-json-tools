@@ -1,6 +1,6 @@
 # JSON Tools for OpenChamber
 
-[Español](README.es.md) · [Download the installable ZIP](https://raw.githubusercontent.com/sergioSN/openchamber-json-tools/ce9c3eb9e835ea03cc1ae42feecae087b0c25d9b/v1.0.0/openchamber-json-tools.zip) · [SHA-256](https://raw.githubusercontent.com/sergioSN/openchamber-json-tools/ce9c3eb9e835ea03cc1ae42feecae087b0c25d9b/v1.0.0/SHA256SUMS)
+[Español](README.es.md) · [Download the installable ZIP](https://raw.githubusercontent.com/sergioSN/openchamber-json-tools/13d86ec27d0d35901aff7360052ceddb59beb044/v1.0.1/openchamber-json-tools.zip) · [SHA-256](https://raw.githubusercontent.com/sergioSN/openchamber-json-tools/13d86ec27d0d35901aff7360052ceddb59beb044/v1.0.1/SHA256SUMS)
 
 Paste a log line, click **Extract** and follow a nested exception in **Tree**. The original line stays in its own tab. JSON Tools runs inside OpenChamber and works independently of the Files editor.
 
@@ -9,8 +9,8 @@ Paste a log line, click **Extract** and follow a nested exception in **Tree**. T
 ## Install
 
 1. In OpenChamber **2.11.0 or later**, open **Settings → Extensions → Add extension**.
-2. Paste the Git URL below or select the [JSON Tools 1.0.0 ZIP](https://raw.githubusercontent.com/sergioSN/openchamber-json-tools/ce9c3eb9e835ea03cc1ae42feecae087b0c25d9b/v1.0.0/openchamber-json-tools.zip). Both options include the compiled panel.
-3. Choose **Add** and enable the extension. Open **JSON Tools** in the sidebar and click **Example**.
+2. Paste the Git URL below or select the [JSON Tools 1.0.1 ZIP](https://raw.githubusercontent.com/sergioSN/openchamber-json-tools/13d86ec27d0d35901aff7360052ceddb59beb044/v1.0.1/openchamber-json-tools.zip). Both options include the compiled panel.
+3. Choose **Add** and enable the extension. Look for the `{…}` icon next to **JSON Tools** in the sidebar. Open it and click **Example**.
 
 ```text
 https://github.com/sergioSN/openchamber-json-tools.git
