@@ -74,6 +74,12 @@ try {
   page.on('pageerror', (err) => errors.push(err.message))
   page.setDefaultTimeout(18000)
   const button = (name) => page.getByRole('button', { name, exact: typeof name === 'string' }).first()
+  // Keep the real extension installation and project APIs available when background
+  // checks wait for the public network and starve the browser's loopback connections.
+  await page.route(
+    /\/api\/(?:openchamber\/(?:update-check|models-metadata)|opencode\/upgrade-status|source-control\/gitlab\/auth\/status)(?:\?|$)/,
+    (route) => route.abort('internetdisconnected'),
+  )
   await page.goto(url)
   await button(es ? 'Configuración' : 'Settings').waitFor()
   await button(es ? 'Elegir proyecto' : 'Choose project').click()
