@@ -48,12 +48,12 @@ Formatting retains key order, repeated keys, original number tokens and string e
 
 ## Develop
 
-Use Node.js 24.14 or later and npm. The Web tests were run with Node 24, OpenChamber Web 2.11.1 and Chromium.
+Use Node.js 24.14 or later and pnpm 12.30.1. With Corepack, run `corepack enable pnpm` once to use the version pinned in `package.json`. The Web tests were run with Node 24, OpenChamber Web 2.11.1 and Chromium.
 
 ```sh
-npm ci
-npm run lint
-npm run bundle
+pnpm install --frozen-lockfile
+pnpm run lint
+pnpm run bundle
 ```
 
 The bundle command runs the unit tests, rebuilds `panel/main.js` and `NOTICE`, validates the manifest with the OpenChamber SDK and verifies the contents of `dist/openchamber-json-tools.zip`. The checksum is in `dist/SHA256SUMS`.
@@ -61,9 +61,10 @@ The bundle command runs the unit tests, rebuilds `panel/main.js` and `NOTICE`, v
 To test a real installation, provide Chrome or Chromium and a local OpenChamber Web executable. The test starts a temporary server on the loopback interface, installs the ZIP using the UI and copies synthetic data to the test browser clipboard.
 
 ```sh
-npm install --prefix dist/host @openchamber/web@2.11.1
-npm run test:web
-TEST_LOCALE=es npm run test:web
+mkdir -p dist/host
+pnpm --dir dist/host add --ignore-workspace --ignore-scripts --save-exact @openchamber/web@2.11.1
+pnpm run test:web
+TEST_LOCALE=es pnpm run test:web
 ```
 
 Set `OPENCHAMBER_BIN` or `CHROME_BIN` to use an existing installation. Use `SCREENSHOTS=1` to refresh the screenshots in the selected language. See [the project rules](AGENTS.md) for the pinned development harness.
