@@ -48,12 +48,12 @@ Al aplicar formato se conservan el orden, las claves repetidas, los números tal
 
 ## Desarrollo
 
-Usa Node.js 24.14 o posterior y npm. Las pruebas web se han ejecutado con Node 24, OpenChamber Web 2.11.1 y Chromium.
+Usa Node.js 24.14 o posterior y pnpm 12.30.1. Con Corepack, ejecuta `corepack enable pnpm` una vez para usar la versión fijada en `package.json`. Las pruebas web se han ejecutado con Node 24, OpenChamber Web 2.11.1 y Chromium.
 
 ```sh
-npm ci
-npm run lint
-npm run bundle
+pnpm install --frozen-lockfile
+pnpm run lint
+pnpm run bundle
 ```
 
 El último comando ejecuta las pruebas unitarias, regenera `panel/main.js` y `NOTICE`, valida el manifiesto con el SDK de OpenChamber y comprueba el contenido de `dist/openchamber-json-tools.zip`. Encontrarás la suma de verificación en `dist/SHA256SUMS`.
@@ -61,9 +61,10 @@ El último comando ejecuta las pruebas unitarias, regenera `panel/main.js` y `NO
 Para probar la instalación necesitas Chrome o Chromium y un ejecutable de OpenChamber Web. La prueba arranca un servidor temporal en localhost, instala el ZIP desde la interfaz y copia datos ficticios al portapapeles del navegador de prueba.
 
 ```sh
-npm install --prefix dist/host @openchamber/web@2.11.1
-npm run test:web
-TEST_LOCALE=es npm run test:web
+mkdir -p dist/host
+pnpm --dir dist/host add --ignore-workspace --ignore-scripts --save-exact @openchamber/web@2.11.1
+pnpm run test:web
+TEST_LOCALE=es pnpm run test:web
 ```
 
 Puedes definir `OPENCHAMBER_BIN` o `CHROME_BIN` para usar una instalación existente. Usa `SCREENSHOTS=1` para actualizar las capturas del idioma seleccionado. Las [reglas del proyecto](AGENTS.md) indican la versión del arnés de desarrollo.
