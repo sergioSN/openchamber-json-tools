@@ -1,7 +1,7 @@
 # JSON Tools for OpenChamber
 
 Use [ai-de-harness](.harness-lock.json) at the pinned revision. Follow the
-[Codex Cloud startup guide](https://github.com/sergioSN/opencode-harness/blob/34d6fb3af56e55aa3a6a0b631df80a534f4b0ad6/docs/codex.md#start-each-codex-cloud-task)
+[Codex Cloud startup guide](https://github.com/sergioSN/opencode-harness/blob/e429e65ebe581e1d195b3e046e2c8f3256326ac9/docs/codex.md#start-each-codex-cloud-task)
 and read the shared rules before editing. For substantial changes, use
 `ship-change` and its references.
 
